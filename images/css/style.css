@@ -1,0 +1,557 @@
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    direction: rtl; /* لضمان التنسيق العربي */
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* تنسيق الهيدر والقائمة */
+header {
+    background-color: #0056b3;
+    color: white;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+nav a:hover {
+    color: #ffc107; /* لون أصفر عند التمرير */
+}
+
+/* واجهة الصفحة الرئيسية (Hero Section) */
+#home-hero {
+    background: linear-gradient(rgba(0, 86, 179, 0.8), rgba(0, 86, 179, 0.8)), 
+                url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=1000') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+#home-hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+#home-hero p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+#home-hero a {
+    background-color: #ffc107;
+    color: #333;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+#home-hero a:hover {
+    transform: scale(1.05);
+    background-color: #e0a800;
+}
+
+/* قسم المميزات (Features) */
+#features {
+    padding: 50px 5%;
+    background-color: white;
+    text-align: center;
+}
+
+#features h3 {
+    margin-bottom: 30px;
+    font-size: 2rem;
+    color: #0056b3;
+}
+
+#features ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+#features li {
+    background: #f9f9f9;
+    padding: 30px;
+    border-radius: 10px;
+    border-bottom: 4px solid #0056b3;
+    transition: translateY 0.3s;
+}
+
+#features li:hover {
+    transform: translateY(-5px);
+}
+
+nav {
+    /* تفعيل الفليكس لصف الروابط بجانب بعضها */
+    display: flex;
+    gap: 20px;
+    flex-direction: row-reverse;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+  #booking {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* 4. نوع الرحلة (ذهاب / عودة) باستخدام Flexbox */
+.trip-type {
+    display: flex; /* تفعيل الفليكس */
+    justify-content: flex-start; /* تبدأ من اليمين */
+    gap: 40px; /* مسافة بين الخيارات */
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+/* 5. الحقول الأساسية - هنا قلب الـ Flexbox */
+.form-fields {
+    display: flex; /* تفعيل الفليكس بوكس */
+    flex-wrap: wrap; /* السماح للحقول بالنزول لسطر جديد عند ضيق المساحة */
+    gap: 15px; /* المسافة بين كل حقل وآخر */
+}
+
+/* تنسيق العناصر داخل الفليكس */
+.form-fields input, 
+.form-fields select {
+    /* flex-grow: 1 (يتمدد ليملأ الفراغ) */
+    /* flex-basis: 30% (يبدأ بعرض 30% تقريباً) */
+    flex: 1 1 280px; 
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* جعل حقل الاسم يأخذ السطر كاملاً باستخدام مرونة الفليكس */
+.form-fields input[name="fullname"] {
+    flex: 1 1 100%; /* يشغل 100% من عرض الحاوية */
+}
+
+/* 6. زر البحث باستخدام Flexbox لتوسيط المحتوى داخله */
+.booking-form button {
+    flex: 1 1 100%; /* الزر يأخذ السطر كاملاً */
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    
+    /* جعل النص والأيقونة داخل الزر في المنتصف */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.booking-form button:hover {
+    background-color: #003d82;
+}
+/* --- تنسيقات صفحة البيانات (Data Page) --- */
+
+/* حاوية النموذج الرئيسي */
+.data-container {
+    max-width: 700px;
+    margin: 50px auto; /* التوسيط في المنتصف */
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-right: 5px solid #0056b3; /* لمسة جمالية جانبية */
+}
+
+.data-container h2 {
+    color: #0056b3;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* تنظيم حقول الإدخال باستخدام Flexbox */
+.data-form {
+    display: flex;
+    flex-direction: column; /* ترتيب العناصر عمودياً فوق بعض */
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fafafa;
+    font-size: 15px;
+}
+
+/* تنسيق منطقة الخيارات (Checkboxes) */
+.options-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 0;
+}
+
+.options-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* تنسيق زر الحفظ */
+.btn-save {
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    align-self: center; /* توسيط الزر فقط */
+    transition: 0.3s;
+}
+
+.btn-save:hover {
+    background-color: #003d82;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+ display-page main {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* توسيط الجدول والعنوان أفقياً */
+    padding: 20px;
+    min-height: 80vh;
+}
+
+main h2 {
+    color: #0056b3;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* تنسيق الجدول الاحترافي */
+table {
+    width: 95%; /* جعل الجدول عريضاً ليملأ الصفحة */
+    max-width: 1200px;
+    border-collapse: collapse; /* دمج الحدود لمنع التداخل */
+    background-color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* ظل خفيف خلف الجدول */
+    border-radius: 10px;
+    overflow: hidden; /* لضمان انحناء زوايا الجدول */
+}
+
+/* تنسيق رأس الجدول (العناوين) */
+table thead tr {
+    background-color: #0056b3;
+    color: white;
+}
+
+table th, table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee; /* خط فاصل خفيف بين الرحلات */
+}
+
+/* تلوين الصفوف الزوجية لسهولة القراءة (Zebra Stripping) */
+table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* تأثير عند مرور الماوس على الرحلة */
+table tbody tr:hover {
+    background-color: #f1f7ff;
+    cursor: default;
+}
+
+/* تمييز السعر باللون الأخضر */
+table td:last-child {
+    font-weight: bold;
+    color: #28a745;
+}
+
+/* لجعل الجدول متجاوباً مع الشاشات الصغيرة */
+@media (max-width: 600px) {
+    table {
+        font-size: 12px;
+    }
+    table th, table td {
+        padding: 8px 4px;
+    }
+}
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-container img {
+    height: 60px; /* حجم الشعار */
+    width: auto;
+    border-radius: 5px;
+}
+
+/* القائمة - جعل Home أول واحد من اليسار 
+nav {
+    display: flex;
+    flex-direction: row-reverse; 
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}*/
+
+/* 3. تنسيق محتوى صفحة Contact */
+h2.page-title {
+    text-align: center;
+    margin: 30px 0;
+    color: #0056b3;
+}
+
+/* --- تنسيق صفحة Contact Us المحدث --- */
+
+.contact-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 80vh; /* لضمان دفع الأيقونات للأسفل */
+    padding: 20px;
+}
+
+/* تنسيق الفورم (جعله ملموم وفي المنتصف) */
+.contact-form {
+    width: 100%;
+    max-width: 600px; /* تصغير العرض لتقليل المساحة */
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+}
+
+/* وضع الاسم والايميل بجانب بعض لتصغير الارتفاع */
+.input-row {
+    display: flex;
+    gap: 15px;
+}
+
+.field-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.contact-form label {
+    font-weight: bold;
+    color: #0056b3;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fdfdfd;
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* شريط الأيقونات في أسفل الشاشة */
+/* --- تنسيق أيقونات التواصل المحدث باللون الأزرق --- */
+
+.contact-info-footer {
+    display: flex;
+    justify-content: center; /* لتوسيط الأيقونات عرضياً */
+    gap: 20px;               /* مسافة بين كل أيقونة وأخرى */
+    width: 100%;
+    margin-top: 20px;        /* مسافة بسيطة تحت الفورم */
+    padding: 20px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #0056b3; /* نفس لون الهيدر الأزرق */
+    padding: 10px 18px;
+    border-radius: 50px;       /* جعل الحواف دائرية بشكل جذاب */
+    color: white;              /* لون الكتابة أبيض */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* ظل ناعم */
+    transition: all 0.3s ease;
+}
+
+.info-item i {
+    font-size: 18px;
+    color: #ffffff; /* لون الأيقونة أبيض */
+}
+
+.info-item span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* تأثير جميل عند تمرير الماوس */
+.info-item:hover {
+    background-color: #003d82; /* تغميق اللون عند اللمس */
+    transform: translateY(-3px); /* رفعة بسيطة للأعلى */
+}
+
+/* لضمان ظهورها بشكل جيد في الجوال */
+@media (max-width: 600px) {
+    .contact-info-footer {
+        flex-direction: column;
+        align-items: center;
+    }
+    .info-item {
+        width: 80%;
+        justify-content: center;
+    }
+}/* 4. الفوتر */
+/* تأثير عند تمرير الماوس على صفوف الجدول */
+table tbody tr {
+    transition: background-color 0.3s;
+}
+
+table tbody tr:hover {
+    background-color: #f1f7ff; /* لون أزرق خفيف عند الوقوف بالماوس */
+    transform: scale(1.01);    /* تكبير بسيط جداً */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* تذييل الصفحة (Footer) */
+footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 12px 0;
+    margin-top: 30px;
+    font-size: 14px;
+} 
+
+
+/* --- إعدادات التجاوب (Responsive Design) --- */
+
+/* عندما يكون عرض الشاشة 768 بكسل أو أقل (مثل الجوال والأجهزة اللوحية) */
+@media (max-width: 768px) {
+    
+    /* 1. صفحة بيانات الجواز: جعل الحقول تحت بعضها بدلاً من صفوف */
+    .input-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    /* 2. الهيدر: جعل القائمة والشعار فوق بعض */
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    /* 3. صفحة عرض الرحلات: جعل الجدول قابل للتمرير عرضياً */
+    /* هذا يمنع الجدول من الخروج عن حدود شاشة الجوال */
+    main {
+        padding: 10px;
+        overflow-x: auto; /* يسمح بسحب الجدول يميناً ويساراً في الجوال */
+    }
+
+    table {
+        min-width: 600px; /* يضمن بقاء الجدول بشكل مقروء */
+        font-size: 14px;
+    }
+
+    /* 4. شريط الأيقونات الأسفل: ترتيبها عمودياً في الجوال */
+    .contact-info-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .info-item {
+        width: 100%; /* تأخذ عرض الشاشة كاملاً في الجوال */
+        justify-content: center;
+    }
+}

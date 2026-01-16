@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Ticket Booking</title>
+    <link rel="stylesheet" href="../css/style.css">
+    </head>
+    <body>
+        <header>
+            <h1>Bus Booking</h1>
+            <nav>
+            <a href="../index.html">Home</a>
+            <a href="data.html">data</a>
+            <a href="booking.html">Booking</a>
+            <a href="displaying.html">Display</a>
+            <a href="contact.html">Contact</a>
+            </nav>
+        </header>
+        <section>
+        <h2>Book your trip</h2>
+        <section id="booking">
+  <h2>احجز رحلتك</h2>
+  <form class="booking-form" action="../html/data.html">
+    
+    <!-- نوع الرحلة -->
+    <div class="trip-type">
+      <label>
+        <input type="radio" name="trip" value="oneway" checked> ذهاب
+      </label>
+      <label>
+        <input type="radio" name="trip" value="round"> ذهاب وعودة
+      </label>
+    </div>
+
+    <!-- الحقول الرئيسية -->
+    <div class="form-fields">
+      <input type="text" name="fullname" placeholder="الاسم الكامل" required>
+      <input type="tel" name="phone" placeholder="رقم الهاتف" required>
+      
+      <select name="from" required>
+        <option value="" disabled selected>من</option>
+        <option>صنعاء</option>
+        <option>عدن</option>
+        <option>إب</option>
+        <option>تعز</option>
+        <option>الحديدة</option>
+      </select>
+
+      <select name="to" required>
+        <option value="" disabled selected>إلى</option>
+        <option>الرياض</option>
+        <option>جدة</option>
+        <option>الدمام</option>
+        <option>المدينة</option>
+        <option>مكة</option>
+      </select>
+
+      <select name="bustype" required>
+        <option>VIP</option>
+        <option>عادي</option>
+      </select>
+
+      <input type="date" name="date" required>
+      <button type="submit">استمرار الحجز</button>
+    </div>
+  </form>
+
+
+
+
+
+    </body>
+</html>
